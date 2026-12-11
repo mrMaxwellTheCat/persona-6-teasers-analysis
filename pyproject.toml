@@ -1,0 +1,17 @@
+[project]
+name = "persona-6-teasers-analysis"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+extend-exclude = [".specify"]  # scripts que genera Spec Kit
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

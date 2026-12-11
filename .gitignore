@@ -1,0 +1,17 @@
+# Medios pesados: solo en disco
+frames/
+video/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# Secretos y config local
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
