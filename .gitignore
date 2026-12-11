@@ -1,6 +1,8 @@
-# Medios pesados: solo en disco
+# Medios pesados y salidas locales: solo en disco
 frames/
 video/
+relevant/
+analysis/.build/
 
 # Python
 .venv/
