@@ -579,7 +579,8 @@ def clean_frames(
             "-i",
             str(list_path),
             "-vf",
-            "format=nv12",
+            # concat da marcas de tiempo repetidas a los AVIF sueltos: renumerarlas 0..N-1.
+            "setpts=N/TB,format=nv12",
             "-fps_mode",
             "passthrough",
             "-f",
@@ -660,7 +661,8 @@ def enhance_frames(
 
     is_hdr10 = bool(download_meta.get("is_hdr10"))
     vf = (
-        f"format=yuv420p,hwupload,"
+        # Sin marcas únicas, el muxer segment junta varios fotogramas en un mismo .avif.
+        f"setpts=N/TB,format=yuv420p,hwupload,"
         f"nlmeans_opencl=s={NLMEANS_S}:p={NLMEANS_P}:r={NLMEANS_R},"
         f"unsharp_opencl=lx={UNSHARP_LX}:ly={UNSHARP_LY}:la={UNSHARP_LA}:ca=0,"
         f"hwdownload,format=yuv420p,format=nv12"

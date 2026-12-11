@@ -115,6 +115,15 @@ def load_or_init_state(
             )
         existing["event_name"] = source.event_name
         existing["event_date"] = source.event_date
+        if existing.get("status") == "error":
+            # data-model.md §4.1: una nueva ejecución reintenta desde el paso fallido.
+            # in_progress hace que run recoja antes los restos parciales de ese paso.
+            failed = existing.get("error_step")
+            if failed in steps:
+                steps[failed]["status"] = "in_progress"
+            existing["status"] = "in_progress"
+            existing["error_step"] = None
+            existing["error_message"] = None
         return existing
     return new_source_state(source, qp=qp, fine=fine)
 

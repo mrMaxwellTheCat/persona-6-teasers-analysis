@@ -7,6 +7,7 @@ from p6_pipeline.state import (
     is_step_complete,
     load_or_init_state,
     mark_source_duplicate,
+    mark_source_error,
     mark_step_completed,
     mark_step_started,
     recover_interrupted_step,
@@ -95,3 +96,20 @@ def test_duplicate_mark_and_clear_restores_pending(tmp_path: Path):
     assert state["status"] == "in_progress"
     assert state["duplicate_of"] is None
     assert state["steps"]["extract"]["status"] == "pending"
+
+
+def test_error_source_retries_failed_step_on_next_run(tmp_path: Path):
+    src = _sample_source()
+    state = load_or_init_state(tmp_path, src)
+    mark_step_completed(state, "clean", "10 -> 9")
+    mark_step_started(state, "enhance")
+    mark_source_error(state, "enhance", "La mejora produjo 8 fotogramas de 9 esperados.")
+    save_state(tmp_path, state)
+
+    reloaded = load_or_init_state(tmp_path, src)
+    assert reloaded["status"] == "in_progress"
+    assert reloaded["error_step"] is None
+    assert reloaded["error_message"] is None
+    # in_progress, no pending: así run manda a la papelera los restos del intento fallido.
+    assert reloaded["steps"]["enhance"]["status"] == "in_progress"
+    assert reloaded["steps"]["clean"]["status"] == "completed"

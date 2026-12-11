@@ -9,4 +9,11 @@ if ! command -v uv >/dev/null 2>&1; then
     exit 3
 fi
 
-exec nice -n 19 ionice -c3 uv run --python 3.13 --with numpy --with 'cupy-cuda13x[ctk]' p6-pipeline run "$@"
+UV_GPU=(nice -n 19 ionice -c3 uv run --python 3.13 --with numpy --with 'cupy-cuda13x[ctk]')
+
+# uv run --with deja los paquetes fuera de site.getsitepackages(): cuda.pathfinder no
+# encuentra nvrtc ni las cabeceras de cupy-cuda13x[ctk] si no le das CUDA_PATH.
+CUDA_PATH="${CUDA_PATH:-$("${UV_GPU[@]}" python -c 'import nvidia.cu13 as m; print(m.__path__[0])')}"
+export CUDA_PATH
+
+exec "${UV_GPU[@]}" p6-pipeline run "$@"
