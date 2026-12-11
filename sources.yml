@@ -1,0 +1,15 @@
+- event: XBOX games showcase
+  date: 2026/06/07
+  sources:
+      - https://www.youtube.com/watch?v=CL-q0HgfMOY
+      - https://www.youtube.com/watch?v=fTrUOHJf0tc
+      - https://www.youtube.com/watch?v=W97r1qli5_k
+- event: The Game Awards 2026
+  date: 2026/12/11
+  sources:
+    - link: https://www.youtube.com/watch?v=DxDmDGZkick
+      start: 2:10
+- event: Nintendo Direct 2026
+  date: 2026/09/09
+  sources:
+    - link: https://www.youtube.com/watch?v=iAMM22ZeklA
